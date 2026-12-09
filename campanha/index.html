@@ -279,7 +279,8 @@ document.getElementById("podium").innerHTML = order.map(([o,c,n])=> o
 // ranking
 document.getElementById("rank").innerHTML = all.map((o,i)=>{
   const lead = all[0].pts;
-  const M = o.pts>0 && MEDAL[o.pos] ? MEDAL[o.pos] : ["Na disputa","L0"];
+  const ended = today>END;
+  const M = o.pts>0 && MEDAL[o.pos] ? MEDAL[o.pos] : (ended ? null : ["Na disputa","L0"]);
   const pct = lead>0 ? o.pts/lead*100 : 0;
   const above = all.find(x=>x.pts>o.pts && x.pos===Math.max(...all.filter(y=>y.pts>o.pts).map(y=>y.pos)));
   const second = all.find(x=>x.pts<o.pts);
@@ -287,10 +288,11 @@ document.getElementById("rank").innerHTML = all.map((o,i)=>{
   if(o.pos===1 && o.pts>0) next = second ? `Liderando! ${o.pts-second.pts} pts à frente do 2º` : "Liderando!";
   else if(above) next = `Faltam ${above.pts-o.pts+1} pts pra passar o ${above.pos}º lugar`;
   else next = "Faça a 1ª execução e entre na disputa!";
+  if(ended) next = (o.pos===1 && o.pts>0) ? "Campeão da campanha!" : "";
   const rows = o.list.length ? `<table>${o.list.map(r=>`<tr><td>${esc(r[0])} · ${esc(title(r[1]))} · ${esc(title(r[2]))}${r[4]!=="Aprovada"?" ("+(r[4]==="Pendente"?"em análise":esc(r[4]))+")":""}</td><td>${r[4]==="Aprovada"?"+"+r[3]:"—"}</td></tr>`).join("")}</table>` : "Nenhuma execução ainda. Bora pontuar!";
   return `<li><button aria-expanded="false" aria-controls="d${i}" id="b${i}">
     <span class="pos">${o.pos}º</span>
-    <span class="who"><b>${esc(title(o.name))}</b><span class="lvl ${M[1]}">${M[0]}</span>
+    <span class="who"><b>${esc(title(o.name))}</b>${M?`<span class="lvl ${M[1]}">${M[0]}</span>`:""}
       <span class="prog"><i style="width:${pct}%"></i></span><span class="next">${next}</span></span>
     <span class="pts">${o.pts}<br><small>${o.n} exec.</small></span>
   </button><div class="det" id="d${i}" hidden>${rows}</div></li>`;
