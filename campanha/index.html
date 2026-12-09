@@ -112,7 +112,7 @@ footer{padding:30px 0 40px;font-size:13px;color:var(--mute);text-align:center}
 <main class="wrap">
   <section class="podium" id="podium" aria-label="Pódio"></section>
 
-  <h2>Ranking</h2>
+  <h2 id="rkTitle">Ranking</h2>
   <ul class="rank card" id="rank"></ul>
 
   <h2>Como pontuar</h2>
@@ -137,7 +137,7 @@ footer{padding:30px 0 40px;font-size:13px;color:var(--mute);text-align:center}
 
 <script>
 {
-const UPDATED = "26/11/2026";
+const UPDATED = "09/12/2026 · resultado final";
 const START = new Date(2026,10,19), END = new Date(2026,11,8);
 // Execuções da aba CAMPANHA DESENGORDURANTE: [data, promotor, loja, tipo, pontos, status]
 const EXEC = [
@@ -192,7 +192,50 @@ const EXEC = [
 ["26/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
 ["26/11","CADU MIGUEZ","SÃO GONÇALO","DISPLAY",20,"Aprovada"],
 ["26/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
-["26/11","VANIA","AURELIO","CROSS",10,"Aprovada"]
+["26/11","VANIA","AURELIO","CROSS",10,"Aprovada"],
+["26/11","ALEX","TIJUCA","CROSS",10,"Aprovada"],
+["26/11","NEUZELI","NOVA IGUAÇU","CROSS",10,"Aprovada"],
+["27/11","RAQUEL","CAXIAS","CROSS",10,"Aprovada"],
+["27/11","ALEX","TIJUCA","CROSS",10,"Aprovada"],
+["27/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["27/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["27/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["27/11","CADU MIGUEZ","SÃO GONÇALO","DISPLAY",20,"Aprovada"],
+["27/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["27/11","ACCIOLY","VILA ISABEL","DISPLAY",20,"Aprovada"],
+["27/11","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["27/11","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["27/11","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["27/11","VANIA","RIO DO A","CROSS",10,"Aprovada"],
+["27/11","VANIA","RIO DO A","DISPLAY",20,"Aprovada"],
+["27/11","NEUZELI","NOVA IGUAÇU","CROSS",10,"Aprovada"],
+["30/11","RAQUEL","CAXIAS","CROSS",10,"Pendente"],
+["30/11","NEUZELI","NOVA IGUAÇU","CROSS",10,"Aprovada"],
+["30/11","VANIA","RIO DO A","CROSS",10,"Aprovada"],
+["30/11","VANIA","RIO DO A","DISPLAY",20,"Aprovada"],
+["30/11","ALEX","TIJUCA","CROSS",10,"Aprovada"],
+["30/11","ACCIOLY","VILA ISABEL","DISPLAY",20,"Aprovada"],
+["30/11","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["30/11","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["30/11","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["30/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["30/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["30/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["30/11","CADU MIGUEZ","SÃO GONÇALO","DISPLAY",20,"Aprovada"],
+["30/11","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["04/12","NEUZELI","NOVA IGUAÇU","CROSS",10,"Aprovada"],
+["04/12","VANIA","RIO DO A","CROSS",10,"Aprovada"],
+["04/12","VANIA","RIO DO A","DISPLAY",20,"Aprovada"],
+["04/12","CADU MIGUEZ","SÃO GONÇALO","DISPLAY",20,"Aprovada"],
+["04/12","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["04/12","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["04/12","CADU MIGUEZ","SÃO GONÇALO","CROSS",10,"Aprovada"],
+["04/12","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["04/12","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["04/12","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["04/12","ACCIOLY","VILA ISABEL","CROSS",10,"Aprovada"],
+["04/12","VANIA","AURELIO","CROSS",10,"Aprovada"],
+["04/12","ANDRÉ","PENHA","PONTO EXTRA",20,"Aprovada"]
 ];
 // Participantes ainda sem pontos (aparecem com 0)
 const OTHERS = ["ANDERSON","ANDRÉ","CARLOS JOSE","FELIPE","JORGE","NEUZELI","ALEX","VANIA"];
@@ -222,6 +265,7 @@ const total = Math.round((END-START)/864e5)+1;
 const gone = Math.min(total, Math.max(0, Math.round((today-START)/864e5)+1));
 const left = total-gone;
 document.getElementById("dTxt").textContent = today>END ? "Campanha encerrada" : today<START ? "Começa em breve" : `Dia ${gone} de ${total} · faltam ${left} dias`;
+if(today>END){document.getElementById("rkTitle").textContent="Resultado final";}
 document.getElementById("dBar").style.width = (gone/total*100)+"%";
 
 // pódio
